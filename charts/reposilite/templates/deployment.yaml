@@ -19,11 +19,13 @@ spec:
   selector:
     matchLabels:
       {{- include "reposilite.selectorLabels" . | nindent 6 }}
+  {{- $strategy := deepCopy (.Values.strategy | default dict) }}
+  {{- if and (eq (toString $strategy.type) "RollingUpdate") (not $strategy.rollingUpdate) .Values.rollingUpdate }}
+  {{- $_ := set $strategy "rollingUpdate" .Values.rollingUpdate }}
+  {{- end }}
+  {{- with $strategy }}
   strategy:
-    type: RollingUpdate
-    {{- with .Values.rollingUpdate }}
-    rollingUpdate:
-      {{- toYaml . | nindent 8 }}
-    {{- end }}
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   minReadySeconds: {{ .Values.deployment.minReadySeconds }}
   template: {{ template "reposilite.podTemplate" . }}
