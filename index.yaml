@@ -2,6 +2,33 @@ apiVersion: v1
 entries:
   reposilite:
   - apiVersion: v2
+    appVersion: 3.6.10
+    created: "2027-01-01T14:07:24.151237469Z"
+    description: Lightweight and easy-to-use repository management software dedicated
+      for the Maven based artifacts in the JVM ecosystem
+    digest: 48c50d0cd913a4f285fb247a88736a3e9f63c94f35ef709f8827762465d2c780
+    icon: https://raw.githubusercontent.com/dzikoysk/reposilite/main/reposilite-site/public/images/favicon.png
+    keywords:
+    - reposilite
+    - maven
+    - gradle
+    - sbt
+    - deploy
+    - artifact-repository-manager
+    - repository-manager
+    maintainers:
+    - email: dzikoysk@dzikoysk.net
+      name: dzikoysk
+      url: https://github.com/dzikoysk
+    name: reposilite
+    sources:
+    - https://github.com/dzikoysk/reposilite
+    - https://github.com/reposilite-playground/reposilite-helm
+    type: application
+    urls:
+    - https://github.com/reposilite-playground/reposilite-helm/releases/download/reposilite-1.4.9/reposilite-1.4.9.tgz
+    version: 1.4.9
+  - apiVersion: v2
     appVersion: 3.6.9
     created: "2026-12-08T10:43:34.843810886Z"
     description: Lightweight and easy-to-use repository management software dedicated
@@ -1666,4 +1693,4 @@ entries:
     urls:
     - https://github.com/reposilite-playground/reposilite-helm/releases/download/reposilite-1.0.0/reposilite-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-08T10:43:34.844153649Z"
+generated: "2027-01-01T14:07:24.151313804Z"
