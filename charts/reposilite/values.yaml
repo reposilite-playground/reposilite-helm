@@ -157,7 +157,14 @@ envFrom: []
 # - secretRef:
 #     name: secret-name
 
-## Rolling update
+## Deployment strategy
+## Recreate stops the old pod before it starts the new one. The default ReadWriteOnce volume needs this: pods on
+## different nodes can't mount it at the same time, and pods on the same node would both open Reposilite's data.
+## Use RollingUpdate only if pods don't share data, e.g. without persistence.
+strategy:
+  type: Recreate
+
+## Rolling update, used when strategy.type is RollingUpdate and strategy.rollingUpdate isn't set
 rollingUpdate:
   maxUnavailable: 0
   maxSurge: 1
